@@ -1,14 +1,39 @@
 # Martin Base — Site institucional
 
+Site da **Martin Base**, agência de criação de sites com visão de negócio.
+
+| | |
+|---|---|
+| **Produção** | https://martinbase.com |
+| **Hospedagem** | Cloudflare Pages (deploy automático a cada push na `main`) |
+| **Status** | Em produção |
+
 Site estático (HTML/CSS/JS puro), sem build, com conteúdo editável via Decap CMS.
 
+## Páginas
+
+| Rota | Conteúdo |
+|---|---|
+| `/` | Home institucional |
+| `/psicologos/` | Landing page: sites para psicólogos |
+| `/consultorio-inteligente/` | Guia "Consultório Inteligente com o Claude" |
+| `/links/` | Página de links da bio do Instagram (atalho `/ig` em `_redirects`) |
+| `/admin/` | Painel de edição (Decap CMS) |
+
+## Estrutura
+
 ```
-index.html          Página única
-data/site.json      TODO o conteúdo do site (editado pelo painel)
-admin/index.html    Painel de edição — acessível em /admin
-admin/config.yml    Definição dos campos editáveis
-images/             Imagens do portfólio
-images/uploads/     Onde o painel salva imagens novas
+index.html                  Home
+psicologos/                 Landing page para psicólogos
+consultorio-inteligente/    Guia + assets próprios
+links/                      Links da bio
+data/*.json                 Conteúdo editável pelo painel (um JSON por página)
+admin/                      Painel de edição e configuração do Decap CMS
+images/                     Imagens do portfólio
+images/uploads/             Onde o painel salva imagens novas
+_redirects                  Atalhos e redirecionamentos (Cloudflare Pages)
+sitemap.xml                 Mapa do site para o Google
+medicao.js                  Script de medição / analytics
 ```
 
 **Como funciona:** o `index.html` já vem com o conteúdo escrito (funciona mesmo sem JavaScript), e ao carregar busca `data/site.json` para sobrescrever com o que estiver no painel. Editar o JSON pelo `/admin` muda o site sem tocar em código.
@@ -53,13 +78,9 @@ O certificado HTTPS é emitido automaticamente pelo Cloudflare depois que o dom�
 
 ### 4. Painel de edição (Decap CMS via DecapBridge)
 
-1. Acesse **decapbridge.com** e crie um site novo, conectando o repositório `martinbase` do GitHub
-2. Copie o **ID do site** que ele gerar
-3. Abra `admin/config.yml` e substitua nas duas linhas do topo:
-   - `repo:` → `SEU-USUARIO/martinbase`
-   - `identity_url:` → cole o ID no lugar de `COLE-AQUI-O-ID-DO-SITE`
-4. Faça commit e push dessa alteração
-5. Cadastre seu usuário pelo DecapBridge e acesse **martinbase.com/admin**
+Já configurado: `admin/config.yml` aponta para o repositório `joaomartingabriel-wq/martinbase` e usa login PKCE pelo DecapBridge. Para dar acesso a alguém, cadastre o usuário no DecapBridge; o painel fica em **martinbase.com/admin**.
+
+Para recriar do zero: crie um site no **decapbridge.com** conectado a este repositório e copie para o `config.yml` os endereços `auth_endpoint` e `auth_token_endpoint` que ele gerar.
 
 > `publish_mode: editorial_workflow` está ativo: alterações viram rascunho e só vão ao ar quando você aprova. Para publicar direto ao salvar, remova essa linha do `config.yml`.
 
